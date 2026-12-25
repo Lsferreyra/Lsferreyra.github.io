@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ludoteca Universitaria UNTDF – Proyecto de Extensión</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Proyecto de extensión de la Universidad Nacional de Tierra del Fuego: ludoteca universitaria y jornadas de juegos de mesa con escuelas secundarias."
+  />
+  <style>
+    :root {
+      --color-primario: #143d73;
+      --color-secundario: #f4f6fb;
+      --color-acento: #f0a500;
+      --color-texto: #222;
+      --max-width: 1100px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      color: var(--color-texto);
+      background-color: #ffffff;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(
+        135deg,
+        var(--color-primario),
+        #0b2646
+      );
+      color: white;
+      padding: 1.5rem 1rem 2.5rem;
+    }
+
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: baseline;
+    }
+
+    .brand span {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      margin: 0;
+    }
+
+    header p {
+      margin: 0.25rem 0 0;
+      max-width: 650px;
+      font-size: 0.98rem;
+    }
+
+    nav {
+      background: #0f2d54;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+    }
+
+    nav a {
+      color: #e7edf7;
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 0.4rem 0.7rem;
+      border-radius: 999px;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    main {
+      max-width: var(--max-width);
+      margin: 1.5rem auto 2.5rem;
+      padding: 0 1rem;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    section h2 {
+      font-size: 1.4rem;
+      margin: 0 0 0.6rem;
+      color: var(--color-primario);
+      border-left: 4px solid var(--color-acento);
+      padding-left: 0.5rem;
+    }
+
+    section h3 {
+      font-size: 1.1rem;
+      margin-top: 1.4rem;
+      color: #333;
+    }
+
+    .resumen {
+      background: var(--color-secundario);
+      border-radius: 0.75rem;
+      padding: 1rem 1.2rem;
+      border: 1px solid #d9e1f1;
+    }
+
+    .resumen strong {
+      color: var(--color-primario);
+    }
+
+    ul {
+      padding-left: 1.2rem;
+      margin: 0.4rem 0 0.6rem;
+    }
+
+    li {
+      margin-bottom: 0.3rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+      margin-top: 0.8rem;
+    }
+
+    .card {
+      border-radius: 0.75rem;
+      border: 1px solid #e0e5f0;
+      padding: 1rem 1rem 0.9rem;
+      background: #fff;
+    }
+
+    .card h3 {
+      margin-top: 0;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      background: #eef2fb;
+      color: #334;
+      margin-bottom: 0.4rem;
+    }
+
+    .taglist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.4rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #f3f5fb;
+      border: 1px solid #dde2f0;
+    }
+
+    .cronograma-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+
+    .cronograma-table th,
+    .cronograma-table td {
+      border: 1px solid #dde2f0;
+      padding: 0.4rem 0.5rem;
+      vertical-align: top;
+    }
+
+    .cronograma-table th {
+      background: #f5f7fc;
+    }
+
+    .highlight {
+      background: #fff8e6;
+      border-left: 3px solid var(--color-acento);
+      padding: 0.75rem 0.9rem;
+      border-radius: 0.6rem;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      border-top: 1px solid #dde2f0;
+      padding: 1.1rem 1rem 1.6rem;
+      font-size: 0.85rem;
+      background: #fafbff;
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      color: #666;
+    }
+
+    a {
+      color: var(--color-primario);
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .media-embed {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 0.8rem;
+    }
+
+    .media-embed iframe {
+      width: 100%;
+      min-height: 220px;
+      border: none;
+      border-radius: 0.75rem;
+    }
+
+    @media (max-width: 640px) {
+      header {
+        padding-bottom: 2rem;
+      }
+
+      h1 {
+        font-size: 1.55rem;
+      }
+
+      nav a {
+        font-size: 0.83rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span>Universidad Nacional de Tierra del Fuego</span>
+        <span>•</span>
+        <span>Proyecto de extensión</span>
+      </div>
+      <div>
+        <h1>Ludoteca Universitaria UNTDF</h1>
+        <p>
+          Juegos de mesa para acercar la universidad a las escuelas secundarias
+          y promover el juego como herramienta pedagógica, cultural y de
+          inclusión educativa.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#resumen">Inicio</a>
+      <a href="#fundamentacion">Fundamentación</a>
+      <a href="#fundamentacion-pedagogica">Fundamentación pedagógica</a>
+      <a href="#antecedentes">Antecedentes</a>
+      <a href="#ludoteca">Ludoteca</a>
+      <a href="#jornadas">Jornadas con escuelas</a>
+      <a href="#web-videos">Web &amp; tutoriales</a>
+      <a href="#prensa">Prensa y medios</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- RESUMEN -->
+    <section id="resumen">
+      <h2>Resumen del proyecto</h2>
+      <div class="resumen">
+        <p>
+          La <strong>Ludoteca Universitaria UNTDF</strong> es un proyecto de
+          extensión que busca dar continuidad a las iniciativas previas de
+          juegos de mesa en la universidad, aprovechando el fondo de juegos ya
+          adquirido y generando nuevas formas de vínculo con las escuelas
+          secundarias de la región.
+        </p>
+        <p>
+          El proyecto se organiza en torno a tres ejes principales:
+        </p>
+        <ul>
+          <li>
+            La creación de una <strong>ludoteca visible y accesible</strong>,
+            ubicada en un espacio de circulación (como el SUM del edificio
+            nuevo), con un sistema de préstamo semanal para estudiantes de la
+            UNTDF.
+          </li>
+          <li>
+            La organización de <strong>jornadas periódicas de juegos de mesa con
+            escuelas secundarias</strong>, donde estudiantes universitarios
+            actúan como monitores, enseñando a jugar y acompañando recorridos
+            por la universidad.
+          </li>
+          <li>
+            El desarrollo de una <strong>página web y materiales
+            audiovisuales</strong> (videos tutoriales) que fundamenten la
+            propuesta, documenten la experiencia y ofrezcan recursos pedagógicos
+            a docentes de nivel medio.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FUNDAMENTACION GENERAL -->
+    <section id="fundamentacion">
+      <h2>Fundamentación</h2>
+      <p>
+        Los juegos de mesa modernos son una herramienta potente para trabajar
+        competencias académicas, procesos cognitivos y habilidades
+        socioemocionales. Permiten desarrollar la concentración, la memoria, la
+        resolución de problemas y la toma de decisiones, al tiempo que
+        promueven la comunicación, la negociación y el trabajo en equipo.
+      </p>
+      <p>
+        En el ámbito educativo, el juego se entiende como una
+        <strong>experiencia cultural y pedagógica</strong>, no sólo como
+        entretenimiento. Proponer actividades lúdicas en la universidad implica
+        habilitar espacios de encuentro entre estudiantes, docentes y comunidad,
+        donde se construyen vínculos, se exploran reglas y se ensayan formas de
+        cooperación y conflicto de manera simbólica.
+      </p>
+      <p>
+        La UNTDF cuenta actualmente con un conjunto de juegos adquiridos en
+        proyectos de extensión anteriores. Sin embargo, estos recursos se
+        encuentran subutilizados por carecer de un dispositivo estable de uso y
+        visibilización. Al mismo tiempo, existe la necesidad de
+        <strong>fortalecer los puentes entre la escuela secundaria y la
+        universidad</strong>, a través de experiencias periódicas, significativas
+        y disfrutables.
+      </p>
+      <p>
+        Invitar a las escuelas secundarias a “venir a jugar a la universidad”
+        supone:
+      </p>
+      <ul>
+        <li>Acercar la vida universitaria de una forma amigable y hospitalaria.</li>
+        <li>
+          Vincular el juego con la <strong>elección de estudios superiores</strong>
+          y la continuidad de las trayectorias educativas.
+        </li>
+        <li>
+          Reforzar el <strong>derecho al juego</strong> como parte de la cultura
+          y la educación.
+        </li>
+      </ul>
+    </section>
+
+    <!-- FUNDAMENTACION PEDAGOGICA ESPECIFICA -->
+    <section id="fundamentacion-pedagogica">
+      <h2>Fundamentación pedagógica</h2>
+
+      <p>
+        El proyecto se apoya en una línea de trabajo ya desarrollada en
+        <em>Jugar es cosa seria</em>, donde se articulan aportes de la psicología
+        del pensamiento, la pedagogía crítica y la educación del pensamiento
+        lógico con el uso de juegos de mesa modernos como dispositivo educativo.
+      </p>
+
+      <h3>Juego, pensamiento e inteligencia</h3>
+      <p>
+        Diversos autores han mostrado que la inteligencia no puede reducirse a
+        una única dimensión ni a la mera acumulación de información. Trabajos
+        clásicos como los de Binet y Simon, Piaget, Gardner o Perkins destacan
+        que el desarrollo intelectual implica tanto capacidades de base como
+        <strong>estrategias cognitivas</strong> y hábitos de pensamiento que
+        pueden ser promovidos deliberadamente en contextos educativos. Desde
+        esta perspectiva, enseñar no es sólo transmitir datos, sino
+        <strong>ayudar a aprender</strong> y acompañar la construcción de
+        herramientas para “aprender a pensar”.
+      </p>
+      <p>
+        El proyecto retoma esa tradición para proponer que el juego de mesa sea
+        un contexto privilegiado donde se entrenan, de forma situada y
+        significativa:
+      </p>
+      <ul>
+        <li>La lectura y reinterpretación de reglas y sistemas simbólicos.</li>
+        <li>La formulación de estrategias y la anticipación de consecuencias.</li>
+        <li>El análisis de posiciones, patrones y configuraciones cambiantes.</li>
+        <li>
+          El manejo de la frustración y la toma de decisiones bajo presión
+          emocional.
+        </li>
+      </ul>
+
+      <h3>Del ajedrez a los juegos modernos: pensar jugando</h3>
+      <p>
+        La literatura sobre ajedrez y cognición mostró hace décadas que los
+        procesos que se ponen en juego al analizar una posición compleja son
+        análogos a los que se activan frente a problemas del mundo real:
+        planificación, evaluación de alternativas, reconocimiento de patrones,
+        revisión de hipótesis. Investigaciones posteriores ampliaron esta mirada
+        a otros juegos combinatorios y evidenciaron mejoras en atención,
+        memoria, lectura y rendimiento académico cuando se trabaja
+        sistemáticamente con juegos de estrategia.
+      </p>
+      <p>
+        Los juegos de mesa modernos, con sus diversos niveles de dificultad y
+        sus mecánicas variadas (cooperativas, competitivas, asimétricas, de
+        gestión de recursos, etc.), permiten recrear esas situaciones de
+        pensamiento complejo en contextos lúdicos, accesibles y altamente
+        motivadores para adolescentes y jóvenes. La propuesta de la ludoteca
+        universitaria se inscribe en este marco: crear un entorno donde
+        <strong>pensar, decidir, equivocarse y volver a intentar</strong> sean
+        parte natural de la experiencia de juego.
+      </p>
+
+      <h3>Aprender enseñando: el rol de los estudiantes instructores</h3>
+      <p>
+        Una decisión pedagógica central del proyecto es colocar a los
+        estudiantes universitarios en el rol de <strong>instructores de juegos</strong>.
+        Para coordinar una mesa, explicar un reglamento con sus propias
+        palabras y acompañar a quienes se incorporan, las y los estudiantes
+        necesitan haber interiorizado las reglas, comprendido la lógica del
+        juego y anticipado dudas frecuentes.
+      </p>
+      <p>
+        Esta dinámica de <strong>aprender enseñando</strong> tiene efectos
+        formativos múltiples:
+      </p>
+      <ul>
+        <li>Fortalece la comprensión profunda de las reglas y dinámicas lógicas.</li>
+        <li>
+          Desarrolla habilidades de comunicación, escucha, liderazgo y manejo de
+          grupo.
+        </li>
+        <li>
+          Invita a reflexionar sobre los propios modos de aprender y sobre cómo
+          acompañar el aprendizaje de otros.
+        </li>
+      </ul>
+
+      <h3>Universidad, juego y trayectorias educativas</h3>
+      <p>
+        Finalmente, el juego se concibe aquí como <strong>puerta de entrada a la
+        universidad</strong>. En las jornadas con escuelas, la experiencia lúdica
+        se articula con la visita a laboratorios, talleres y aulas, y con el
+        diálogo directo con estudiantes y docentes de la UNTDF. El objetivo no es
+        sólo “mostrar las carreras”, sino ofrecer una vivencia concreta de la
+        vida universitaria como espacio donde se aprende, se investiga, se
+        debate y también se juega.
+      </p>
+      <p>
+        De este modo, la ludoteca y las jornadas lúdicas contribuyen a quebrar
+        la imagen distante o meramente formal de la universidad, habilitando a
+        jóvenes de la región a imaginarse como <strong>futuros estudiantes
+        universitarios</strong> y como protagonistas de proyectos colectivos de
+        conocimiento y transformación social.
+      </p>
+    </section>
+
+    <!-- ANTECEDENTES: JUGAR ES COSA SERIA -->
+    <section id="antecedentes">
+      <h2>Antecedentes: proyecto “Jugar es cosa seria”</h2>
+
+      <p>
+        La Ludoteca Universitaria UNTDF se apoya directamente en la experiencia
+        desarrollada en el proyecto de extensión <strong>“Jugar es cosa seria”</strong>,
+        financiado por la SPU, que consolidó un espacio de encuentros lúdicos
+        orientado a estudiantes universitarios y de nivel medio.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <span class="pill">Ludoteca itinerante</span>
+          <h3>Una colección en movimiento</h3>
+          <p>
+            En el marco de <em>Jugar es cosa seria</em> se adquirieron más de
+            veinte juegos de mesa modernos, que se sumaron a una colección
+            previa hasta conformar una ludoteca de alrededor de
+            <strong>50 títulos diferentes</strong>. Los juegos fueron
+            inventariados y prestados a estudiantes participantes, quienes se
+            los llevaban por períodos bimensuales para estudiarlos, jugarlos en
+            sus entornos y prepararse para enseñarlos en eventos abiertos.
+          </p>
+          <p>
+            Esta circulación constante se volvió un indicador cualitativo del
+            compromiso y la curiosidad de los estudiantes, que solicitaban
+            nuevos juegos después de cada jornada.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="pill">Comunidad de prácticas</span>
+          <h3>Estudiantes instructores y encuentros regulares</h3>
+          <p>
+            El proyecto organizó <strong>jornadas abiertas de juegos</strong> en
+            la UNTDF y un evento específico en el Colegio Técnico Provincial
+            Antonio Martín Marte, donde estudiantes universitarios cumplieron el
+            rol de instructores, enseñando juegos a estudiantes de nivel medio.
+          </p>
+          <p>
+            Además de los eventos formales, surgieron <strong>encuentros
+            informales</strong> impulsados por los propios estudiantes, tanto en
+            la universidad como en domicilios particulares. Estas instancias
+            espontáneas muestran la apropiación de la propuesta y su capacidad
+            de generar comunidad más allá del marco estrictamente institucional.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="pill">Impacto y proyección</span>
+          <h3>Transformaciones y nuevas iniciativas</h3>
+          <p>
+            La experiencia produjo cambios visibles en estudiantes de primer
+            año, que pasaron de la timidez inicial a desempeñarse con soltura y
+            liderazgo como instructores de juego. Algunos de ellos asumieron
+            luego roles de tutores académicos en sus carreras, impulsados por
+            esa práctica de enseñar en contextos lúdicos.
+          </p>
+          <p>
+            Como efecto derivado, surgió la iniciativa <strong>“Ushuaia
+            Lúdica”</strong>, un proyecto autónomo de jóvenes que continuaron
+            organizando jornadas en bares y espacios sociales de la ciudad,
+            combinando encuentros lúdicos, redes sociales y hasta componentes
+            comerciales de venta y alquiler de juegos.
+          </p>
+        </div>
+      </div>
+
+      <h3>Hacia la ludoteca física permanente</h3>
+      <p>
+        Uno de los aprendizajes centrales de <em>Jugar es cosa seria</em> fue la
+        necesidad de contar con un <strong>espacio físico visible y estable</strong>
+        para la colección de juegos y las actividades. La propuesta actual de
+        instalar una vitrina con llave en un área de circulación de la UNTDF y
+        organizar un sistema de préstamo regular surge directamente de esa
+        evaluación y se presenta como la continuación natural del camino
+        recorrido.
+      </p>
+    </section>
+
+    <!-- LUDOTECA -->
+    <section id="ludoteca">
+      <h2>Ludoteca universitaria</h2>
+
+      <div class="grid">
+        <div class="card">
+          <span class="pill">¿Qué es la ludoteca?</span>
+          <h3>Un espacio visible, cuidado y compartido</h3>
+          <p>
+            La ludoteca reúne los juegos de mesa adquiridos en proyectos de
+            extensión previos y nuevos juegos que se incorporen con el tiempo.
+            Estará ubicada en una <strong>vitrina con llave</strong> en un
+            espacio de circulación (por ejemplo, el SUM del edificio nuevo),
+            para que los juegos sean visibles para toda la comunidad.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="pill">Préstamo de juegos</span>
+          <h3>¿Cómo funciona?</h3>
+          <ul>
+            <li>
+              Apertura de la ludoteca <strong>una vez por semana</strong> en
+              un día y horario fijo.
+            </li>
+            <li>
+              Préstamo de juegos por <strong>una semana</strong> para
+              estudiantes de la UNTDF.
+            </li>
+            <li>
+              Registro de usuarios y de la circulación de juegos, con un
+              reglamento sencillo de uso y cuidado.
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="pill">Estudiantes monitores</span>
+          <h3>Participar, aprender, enseñar</h3>
+          <p>
+            Las y los estudiantes interesados podrán sumarse como
+            <strong>monitores lúdicos</strong>. Su rol será:
+          </p>
+          <ul>
+            <li>Acompañar la apertura de la ludoteca.</li>
+            <li>Enseñar a jugar a sus compañeros y compañeras.</li>
+            <li>
+              Facilitar las mesas de juego durante las jornadas con escuelas
+              secundarias.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+            <h3>Catálogo de juegos</h3>
+      <p>
+        A continuación se presenta el inventario inicial de la ludoteca
+        universitaria. La dificultad está expresada en una escala de
+        <strong>0 a 10</strong> (0 = muy sencillo, 10 = muy complejo) y el tipo
+        de juego indica, de manera orientativa, el perfil principal de la
+        experiencia.
+      </p>
+
+      <table class="catalogo-table">
+        <thead>
+          <tr>
+            <th>Juego</th>
+            <th>Tipo</th>
+            <th>Dificultad<br />(0–10 aprox.)</th>
+            <th>BGG</th>
+            <th>Reseñas</th>
+          </tr>
+        </thead>
+        <tbody>
+      <tr data-name="Bienvenidos al Dungeon" data-type="Filler / push-your-luck" data-diff="2.5"></tr>
+      <tr data-name="Bunny Kingdom" data-type="Estrategia familiar (drafting, control de área)" data-diff="4.0"></tr>
+      <tr data-name="Carcassonne Safari" data-type="Colocación de losetas familiar" data-diff="4.0"></tr>
+      <tr data-name="Careta" data-type="Party / deducción ligera" data-diff="3.0"></tr>
+      <tr data-name="Carta Futbol Club" data-type="Cartas temático deportivo" data-diff="3.0"></tr>
+      <tr data-name="Catan" data-type="Clásico euro familiar" data-diff="4.5"></tr>
+      <tr data-name="Checkpoint Charlie" data-type="Deducción ligera" data-diff="3.0"></tr>
+      <tr data-name="Código Secreto" data-type="Party / palabras y asociación de ideas" data-diff="2.5"></tr>
+      <tr data-name="Conejos en el Huerto" data-type="Infantil / familiar ligero" data-diff="2.0"></tr>
+      <tr data-name="Cultivos Mutantes" data-type="Estrategia ligera (gestión de recursos)" data-diff="4.0"></tr>
+      <tr data-name="Descifra el Código" data-type="Lógico / deducción" data-diff="3.0"></tr>
+      <tr data-name="Dr. Eureka" data-type="Destreza y patrón visual" data-diff="2.0"></tr>
+      <tr data-name="Dragons" data-type="Cartas familiar" data-diff="3.0"></tr>
+      <tr data-name="Dungeon Academy" data-type="Roll & write en tiempo real" data-diff="3.0"></tr>
+      <tr data-name="Dungeon Raiders" data-type="Aventuras ligera / gestión de mano" data-diff="3.0"></tr>
+      <tr data-name="Dungeons and Drinks" data-type="Party temático / cartas" data-diff="3.5"></tr>
+      <tr data-name="El Camarero" data-type="Party / memoria y velocidad" data-diff="2.5"></tr>
+      <tr data-name="El Gran Libro de la Locura" data-type="Cooperativo, construcción de mazo" data-diff="4.5"></tr>
+      <tr data-name="Fantasma Blitz" data-type="Reflejos / velocidad" data-diff="1.5"></tr>
+      <tr data-name="Ishtar" data-type="Colocación de losetas, mayorías" data-diff="4.0"></tr>
+      <tr data-name="Kanagawa" data-type="Set collection, gestión de riesgo" data-diff="4.0"></tr>
+      <tr data-name="Kariba" data-type="Filler familiar" data-diff="2.0"></tr>
+      <tr data-name="King of Tokyo" data-type="Dados, monstruos, take-that" data-diff="2.5"></tr>
+      <tr data-name="Kingdomino" data-type="Drafting y colocación de losetas" data-diff="2.0"></tr>
+      <tr data-name="Kinmo" data-type="Cartas / deducción ligera" data-diff="3.0"></tr>
+      <tr data-name="Last Aurora" data-type="Estrategia media, carrera postapocalíptica" data-diff="6.0"></tr>
+      <tr data-name="Minecraft" data-type="Construcción de tablero familiar" data-diff="4.0"></tr>
+      <tr data-name="Montañas de la locura" data-type="Cooperativo con comunicación limitada" data-diff="4.5"></tr>
+      <tr data-name="Munchkin" data-type="Cartas humorísticas, take-that" data-diff="3.0"></tr>
+      <tr data-name="Musa" data-type="Party de pistas visuales" data-diff="2.0"></tr>
+      <tr data-name="Olvir" data-type="Estrategia ligera / temática nórdica" data-diff="4.0"></tr>
+      <tr data-name="Papillon" data-type="Set collection y colocación 3D" data-diff="4.5"></tr>
+      <tr data-name="Pirámide del Sol" data-type="Cartas familiar ligera" data-diff="3.0"></tr>
+      <tr data-name="Pistas Cruzadas" data-type="Party cooperativo de palabras" data-diff="2.5"></tr>
+      <tr data-name="Próxima Estación Londres" data-type="Flip & write, rutas" data-diff="3.5"></tr>
+      <tr data-name="Rock Paper Wizard" data-type="Party caótico / selección simultánea" data-diff="3.0"></tr>
+      <tr data-name="Saboteur" data-type="Roles ocultos, faroleo" data-diff="3.0"></tr>
+      <tr data-name="Schotten Totten" data-type="Cartas tácticas para 2 jugadores" data-diff="3.0"></tr>
+      <tr data-name="Sonora" data-type="Flick & write" data-diff="4.0"></tr>
+      <tr data-name="Spyfall" data-type="Party de roles ocultos" data-diff="2.5"></tr>
+      <tr data-name="Star Wars Rebelión vs Imperio" data-type="Cartas tácticas para 2 jugadores" data-diff="4.0"></tr>
+      <tr data-name="Taco Atrás" data-type="Party de reflejos" data-diff="1.5"></tr>
+      <tr data-name="Tiny Epic Kingdoms" data-type="4X compacto, estrategia media" data-diff="5.5"></tr>
+      <tr data-name="Treasure Hunter" data-type="Drafting familiar" data-diff="4.0"></tr>
+      <tr data-name="Tsukiji" data-type="Subastas, oferta y demanda" data-diff="3.0"></tr>
+      <tr data-name="Walking Dead All Out War" data-type="Wargame táctico con miniaturas" data-diff="6.0"></tr>
+      <tr data-name="What's up" data-type="Memoria y patrones" data-diff="2.0"></tr>
+      <tr data-name="Zombie Dice" data-type="Push-your-luck con dados" data-diff="2.0"></tr>
+        </tbody>
+      </table>
+
+      <p class="highlight">
+        Los valores de dificultad son aproximados y orientativos, pensados para
+        ayudar a elegir juegos adecuados a cada grupo. Para más información,
+        se puede consultar cada juego en BoardGameGeek (BGG) o ver reseñas en
+        video.
+      </p>
+
+      <p class="highlight">
+        Si sos estudiante de la UNTDF y te gustaría colaborar con el armado del
+        catálogo o proponiendo nuevos juegos, escribinos a través del contacto
+        que aparece al final de la página.
+      </p>
+	        <script>
+        (function () {
+          var tbody = document.querySelector('.catalogo-table tbody');
+          if (!tbody) return;
+
+          var filas = tbody.querySelectorAll('tr[data-name]');
+          filas.forEach(function (fila) {
+            var nombre = fila.dataset.name;
+            var tipo = fila.dataset.type;
+            var diff = fila.dataset.diff;
+
+            var bggUrl =
+              'https://boardgamegeek.com/geeksearch.php?action=search&objecttype=boardgame&q=' +
+              encodeURIComponent(nombre);
+
+            var reseñasUrl =
+              'https://www.youtube.com/results?search_query=' +
+              encodeURIComponent('reseña ' + nombre + ' juego de mesa');
+
+            fila.innerHTML =
+              '<td>' + nombre + '</td>' +
+              '<td>' + tipo + '</td>' +
+              '<td>' + diff + '</td>' +
+              '<td><a href="' + bggUrl +
+              '" target="_blank" rel="noopener">Ver en BGG</a></td>' +
+              '<td><a href="' + reseñasUrl +
+              '" target="_blank" rel="noopener">Buscar reseñas</a></td>';
+          });
+        })();
+      </script>
+
+    </section>
+
+    <!-- JORNADAS -->
+    <section id="jornadas">
+      <h2>Jornadas de juegos con escuelas secundarias</h2>
+
+      <p>
+        El corazón del proyecto son las <strong>jornadas de juegos de mesa con
+        escuelas secundarias</strong>, realizadas en la UNTDF con frecuencia
+        trisemanal o mensual. La idea es que grupos de estudiantes de nivel
+        medio visiten la universidad, jueguen, conozcan sus espacios y dialoguen
+        con estudiantes y docentes.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <span class="pill">Dinámica de la jornada</span>
+          <h3>¿Qué pasa cuando la escuela viene a jugar?</h3>
+          <ul>
+            <li>Recepción y bienvenida institucional.</li>
+            <li>
+              Mesas simultáneas de juegos coordinadas por monitores lúdicos
+              universitarios.
+            </li>
+            <li>
+              Pequeños descansos, intercambio de impresiones y rotación entre
+              juegos.
+            </li>
+            <li>
+              Entrega de <strong>volantes y flyers</strong> sobre la UNTDF:
+              carreras, becas, modos de ingreso.
+            </li>
+            <li>
+              Recorrido guiado por <strong>laboratorios, talleres y aulas</strong>.
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="pill">Escuelas</span>
+          <h3>¿Cómo participar?</h3>
+          <p>
+            La participación se coordina con equipos directivos y docentes de
+            las escuelas interesadas. Se acuerdan:
+          </p>
+          <ul>
+            <li>Fecha y horario de la visita.</li>
+            <li>Cantidad aproximada de estudiantes.</li>
+            <li>
+              Duración de la jornada y espacios específicos a recorrer (según
+              interés).
+            </li>
+          </ul>
+          <p>
+            El proyecto puede adaptarse a diferentes orientaciones y propuestas
+            institucionales de cada escuela.
+          </p>
+        </div>
+      </div>
+
+      <h3>Propósito de las jornadas</h3>
+      <ul>
+        <li>
+          Acercar la experiencia universitaria a estudiantes de secundaria en
+          clave de <strong>encuentro lúdico</strong>.
+        </li>
+        <li>
+          Fortalecer las <strong>trayectorias educativas</strong> hacia la
+          educación superior.
+        </li>
+        <li>
+          Abrir la universidad como espacio cultural, de juego y de producción
+          de conocimiento.
+        </li>
+      </ul>
+    </section>
+
+    <!-- WEB Y VIDEOS TUTORIALES -->
+    <section id="web-videos">
+      <h2>Página web &amp; videos tutoriales</h2>
+
+      <div class="grid">
+        <div class="card">
+          <span class="pill">Web del proyecto</span>
+          <h3>Fundamentación, recursos y novedades</h3>
+          <p>
+            La página web funciona como <strong>espacio de referencia</strong> del
+            proyecto. Allí se podrá encontrar:
+          </p>
+          <ul>
+            <li>Presentación general y fundamentación pedagógica.</li>
+            <li>
+              Información sobre la ludoteca y el catálogo de juegos
+              disponibles.
+            </li>
+            <li>Calendario de jornadas y noticias.</li>
+            <li>
+              Recursos e ideas de actividades para <strong>docentes de nivel
+              medio</strong>.
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="pill">Tutoriales</span>
+          <h3>Aprender a jugar, aprender enseñando</h3>
+          <p>
+            Como parte del proyecto se producirán <strong>videos tutoriales de
+            los juegos</strong>, que estarán disponibles en la web. Los
+            tutoriales buscarán:
+          </p>
+          <ul>
+            <li>Explicar las reglas de manera clara y accesible.</li>
+            <li>
+              Mostrar ejemplos de turno y estrategias básicas, con estudiantes
+              en rol de explicadores.
+            </li>
+            <li>
+              Servir como recurso para docentes que quieran usar los juegos en
+              sus escuelas.
+            </li>
+          </ul>
+          <p>
+            La producción de estos videos buscará articular con la
+            <strong>carrera de Medios Audiovisuales</strong>, integrando
+            estudiantes y docentes en la planificación, filmación y edición.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRENSA Y MATERIALES AUDIOVISUALES -->
+    <section id="prensa">
+      <h2>Prensa y materiales audiovisuales</h2>
+      <p>
+        El proyecto <em>Jugar es cosa seria</em> y las actividades lúdicas en la
+        UNTDF tuvieron repercusión en medios locales y redes sociales. Aquí se
+        recopilan algunos de esos materiales, que ayudan a dimensionar el
+        impacto cultural y comunitario de la propuesta.
+      </p>
+
+      <div class="media-embed">
+        <div class="card">
+          <span class="pill">Entrevista radial</span>
+          <h3>Jugar es cosa seria en radio</h3>
+          <p>
+            Entrevista en la que se presenta el proyecto, sus objetivos y la
+            experiencia de trabajo con estudiantes.
+          </p>
+          <iframe
+            src="https://www.youtube.com/embed/Znl2yi1b86M"
+            title="Entrevista radial Jugar es cosa seria"
+            allowfullscreen
+          ></iframe>
+          <p>
+            <a href="https://youtu.be/Znl2yi1b86M" target="_blank" rel="noopener">
+              Ver en YouTube
+            </a>
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="pill">Televisión</span>
+          <h3>Presentación del proyecto</h3>
+          <p>
+            Breve aparición televisiva presentando la propuesta de juegos de
+            mesa en la UNTDF.
+          </p>
+          <p>
+            <a
+              href="https://www.instagram.com/reel/C7FhW67ISJt/"
+              target="_blank"
+              rel="noopener"
+            >
+              Ver reel en Instagram
+            </a>
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="pill">Ushuaia Lúdica</span>
+          <h3>Un proyecto que se expande</h3>
+          <p>
+            Nota televisiva sobre <strong>Ushuaia Lúdica</strong>, iniciativa
+            autónoma surgida en parte a partir de la experiencia de juegos de
+            mesa en la UNTDF, donde se agradece y menciona el proyecto
+            extensionista original.
+          </p>
+          <p>
+            <a
+              href="https://www.instagram.com/reel/DCmzcGDsSJz/"
+              target="_blank"
+              rel="noopener"
+            >
+              Ver nota sobre Ushuaia Lúdica
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <h3>Otros materiales</h3>
+      <p>
+        Además de los videos, el proyecto cuenta con registros fotográficos de
+        jornadas en la UNTDF y en escuelas, flyers de difusión y audios de
+        entrevistas. Estos materiales pueden utilizarse para:
+      </p>
+      <ul>
+        <li>Documentar la trayectoria de la ludoteca y sus actividades.</li>
+        <li>Presentar el proyecto en informes, ponencias y jornadas académicas.</li>
+        <li>
+          Motivar a nuevas escuelas y estudiantes a sumarse a las jornadas de
+          juego.
+        </li>
+      </ul>
+    </section>
+
+    <!-- EQUIPO -->
+    <section id="equipo">
+      <h2>Equipo del proyecto</h2>
+
+      <p>
+        El proyecto está coordinado por <strong>docentes de la UNTDF</strong> y
+        cuenta con la participación de estudiantes universitarios y docentes de
+        escuelas secundarias.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <span class="pill">Coordinación general</span>
+          <h3>Equipo universitario</h3>
+          <ul>
+            <li>
+              <strong>Responsable del proyecto:</strong> docente UNTDF.
+            </li>
+            <li>
+              Docentes colaboradores de distintas carreras (por ejemplo,
+              Ingeniería, Educación, Medios Audiovisuales, etc.).
+            </li>
+            <li>
+              Estudiantes monitores lúdicos de diversas carreras.
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="pill">Vínculo con escuelas</span>
+          <h3>Docentes y equipos directivos</h3>
+          <p>
+            La participación de las escuelas se organiza con referentes
+            designados por cada institución, quienes colaboran en la
+            planificación de las visitas y en la selección de grupos
+            participantes.
+          </p>
+        </div>
+      </div>
+
+      <div class="taglist">
+        <span class="tag">Extensión universitaria</span>
+        <span class="tag">Escuela–universidad</span>
+        <span class="tag">Juegos de mesa</span>
+        <span class="tag">Inclusión educativa</span>
+        <span class="tag">Cultura lúdica</span>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <p>
+        Si sos docente o directivo de una escuela secundaria y te interesa que
+        tus estudiantes participen de una jornada de juegos en la UNTDF, o si
+        sos estudiante universitario y te gustaría sumarte como monitor lúdico,
+        podés escribirnos a:
+      </p>
+      <ul>
+        <li>
+          <strong>Correo electrónico:</strong> <em>(completar correo
+          institucional)</em>
+        </li>
+        <li>
+          <strong>WhatsApp de referencia:</strong> <em>(completar número de
+          contacto)</em>
+        </li>
+      </ul>
+      <p>
+        También podés acercarte personalmente a la ludoteca durante su horario
+        de apertura (día y horario a confirmar) en el SUM del edificio nuevo.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>
+        &copy; 2025 – Ludoteca Universitaria UNTDF. Proyecto de
+        extensión de la Universidad Nacional de Tierra del Fuego, Antártida e
+        Islas del Atlántico Sur.
+      </p>
+      <p>
+        Esta página es un borrador de trabajo para uso interno del proyecto. Los
+        contenidos, horarios y datos de contacto serán actualizados en la
+        versión definitiva.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
+
